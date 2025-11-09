@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ producto[1] }} - Detalles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 40px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+        img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        h2 { color: #333; }
+        p { color: #555; font-size: 16px; }
+        .price { font-size: 22px; color: #28a745; font-weight: bold; }
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{{ producto[1] }}</h2>
+        {% if producto[5] %}
+            <img src="{{ url_for('static', filename='images/' ~ producto[5]) }}" alt="{{ producto[1] }}">
+        {% else %}
+            <p><em>Sin imagen disponible</em></p>
+        {% endif %}
+        <p>{{ producto[2] }}</p>
+        <p class="price">$ {{ "%.2f"|format(producto[3]) }}</p>
+        <p><strong>Stock disponible:</strong> {{ producto[4] }}</p>
+
+        <form action="{{ url_for('comprar_producto', id=producto[0]) }}" method="post">
+            <input type="hidden" name="precio" value="{{ producto[3] }}">
+            <input type="number" name="cantidad" value="1" min="1">
+            <button type="submit" class="btn">Comprar</button>
+        </form>
+
+        <br><br>
+        <a href="/cliente" class="btn" style="background:#007bff;">Volver</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuario</title>
+    <style>
+        body { font-family: Arial; background: #f5f6fa; margin: 40px; }
+        .form { background: white; padding: 20px; border-radius: 8px; width: 400px; }
+        input, select { display: block; width: 100%; margin: 10px 0; padding: 8px; }
+        .btn { background: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>✏️ Editar Usuario</h2>
+    <form method="POST" class="form">
+        <input type="text" name="nombre" value="{{ usuario[1] }}" required>
+        <input type="email" name="correo" value="{{ usuario[2] }}" required>
+        <input type="password" name="contrasena" value="{{ usuario[3] }}" required>
+        <select name="rol" required>
+            <option value="admin" {% if usuario[4] == 'admin' %}selected{% endif %}>Administrador</option>
+            <option value="cliente" {% if usuario[4] == 'cliente' %}selected{% endif %}>Cliente</option>
+        </select>
+        <button type="submit" class="btn">Guardar Cambios</button>
+    </form>
+    <br>
+    <a href="/admin/usuarios">⬅️ Volver</a>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body { font-family: Arial; background: #f5f6fa; margin: 40px; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; background: white; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background: #007bff; color: white; }
+        form { margin-bottom: 20px; }
+        input, select { padding: 8px; margin: 5px; }
+        .btn { background: #007bff; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        .btn:hover { background: #0056b3; }
+        a { text-decoration: none; color: red; }
+    </style>
+</head>
+<body>
+    <h2>👤 Gestión de Usuarios</h2>
+
+    <form method="POST" action="/admin/usuarios">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="correo" placeholder="Correo" required>
+        <input type="password" name="contrasena" placeholder="Contraseña" required>
+        <select name="rol" required>
+            <option value="">Seleccione rol</option>
+            <option value="admin">Administrador</option>
+            <option value="cliente">Cliente</option>
+        </select>
+        <button type="submit" class="btn">Agregar Usuario</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u[0] }}</td>
+            <td>{{ u[1] }}</td>
+            <td>{{ u[2] }}</td>
+            <td>{{ u[3] }}</td>
+            <td>
+                <a href="/admin/usuarios/editar/{{ u[0] }}">✏️ Editar</a> |
+                <a href="/admin/usuarios/eliminar/{{ u[0] }}" onclick="return confirm('¿Seguro que deseas eliminar este usuario?')">🗑️ Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/admin">⬅️ Volver al panel</a>
+</body>
+</html>

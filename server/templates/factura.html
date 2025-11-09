@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factura #{{ venta[0] }}</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .header { display:flex; justify-content:space-between; align-items:center }
+    .company { font-weight: 700; font-size: 20px; }
+    table { width:100%; border-collapse: collapse; margin-top:20px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    th { background:#f0f0f0; }
+    .right { text-align:right; }
+    .total { font-size:18px; font-weight:700; color: #28a745; }
+    .print-btn { margin-top: 20px; padding:10px 15px; background:#007bff; color:white; border:none; border-radius:6px; cursor:pointer; }
+    @media print { .no-print { display:none } }
+</style>
+</head>
+<body>
+<div class="header">
+    <div>
+        <div class="company">Ferretería EYE</div>
+        <div>Dirección: ...</div>
+        <div>Tel: ...</div>
+    </div>
+    <div>
+        <div>Factura #: <strong>{{ venta[0] }}</strong></div>
+        <div>Fecha: {{ venta[2] }}</div>
+        <div>Cliente: {{ venta[4] }}</div>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% set suma = 0 %}
+        {% for d in detalles %}
+        <tr>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td class="right">${{ "%.2f"|format(d[4]) }}</td>
+            <td class="right">${{ "%.2f"|format(d[3]) }}</td>
+        </tr>
+        {% set suma = suma + d[3] %}
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="right">Total</td>
+            <td class="right total">${{ "%.2f"|format(suma) }}</td>
+        </tr>
+    </tfoot>
+</table>
+
+<button class="print-btn no-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+<br><br>
+<a href="/cliente" class="no-print">Volver al panel</a>
+</body>
+</html>
